@@ -1,6 +1,7 @@
 from GymApp.dao.member_dao import (
     register_package,
-    confirm_package_registration
+    confirm_package_registration,
+    Trainer
 )
 
 from GymApp.models import MemberPackage
@@ -30,3 +31,10 @@ def confirm_package_request(
         member_package_id=member_package_id,
         confirmed_by_id=confirmed_by_id
     )
+
+def get_trainers():
+    return Trainer.query.filter_by(
+        active=True
+    ).order_by(
+        Trainer.name
+    ).all()

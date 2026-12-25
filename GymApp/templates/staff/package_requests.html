@@ -1,0 +1,130 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Yêu cầu đăng ký online
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h3 class="text-center text-info mb-4">
+        YÊU CẦU ĐĂNG KÝ GÓI ONLINE
+    </h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-info">
+                <tr>
+                    <th>Mã yêu cầu</th>
+                    <th>Hội viên</th>
+                    <th>Gói tập</th>
+                    <th>Huấn luyện viên</th>
+                    <th>Số tiền</th>
+                    <th>Mã chuyển khoản</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in requests %}
+
+                {% set detail = item.payment_details|first %}
+
+                <tr>
+                    <td>
+                        GYM{{ item.id }}
+                    </td>
+
+                    <td>
+                        {{ item.member.name }}
+                        <br>
+                        <small class="text-muted">
+                            {{ item.member.phone }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {{ item.package.name }}
+                        <br>
+                        <small class="text-muted">
+                            {{ item.package.duration_months }} tháng
+                        </small>
+                    </td>
+
+                    <td>
+                        {% if item.trainer %}
+                            {{ item.trainer.name }}
+                        {% else %}
+                            Chưa chọn
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if detail %}
+                            {{ "{:,.0f}".format(detail.amount|float) }} VNĐ
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if detail and detail.payment %}
+                            <strong>
+                                {{ detail.payment.note }}
+                            </strong>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Chờ xác nhận
+                        </span>
+                    </td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'confirm_package_request',
+                                  member_package_id=item.id
+                              ) }}">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm"
+                                    onclick="return confirm(
+                                        'Bạn đã kiểm tra giao dịch và muốn duyệt yêu cầu này?'
+                                    );">
+                                Duyệt
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8"
+                        class="text-center text-muted py-4">
+                        Không có yêu cầu đăng ký online nào.
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <a href="/staff"
+       class="btn btn-secondary">
+        Quay lại
+    </a>
+
+</div>
+
+{% endblock %}

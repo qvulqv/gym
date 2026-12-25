@@ -7,7 +7,10 @@ Trang hội viên
 {% block content %}
 
 <div class="container py-4">
-    <h2 class="fw-bold">Trang hội viên</h2>
+
+    <h2 class="fw-bold">
+        Trang hội viên
+    </h2>
 
     <p class="text-muted">
         Xin chào {{ current_user.name }}
@@ -16,11 +19,18 @@ Trang hội viên
     <div class="row g-4 mt-3">
 
         <div class="col-md-4">
-            <div class="card shadow-sm">
+            <div class="card shadow-sm h-100">
                 <div class="card-body">
-                    <h5>Thông tin cá nhân</h5>
-                    <p>Xem thông tin tài khoản của bạn.</p>
-                    <a href="/member-dt" class="btn btn-primary">
+                    <h5>
+                        Thông tin cá nhân
+                    </h5>
+
+                    <p>
+                        Xem thông tin tài khoản của bạn.
+                    </p>
+
+                    <a href="/member-dt"
+                       class="btn btn-primary">
                         Xem thông tin
                     </a>
                 </div>
@@ -28,11 +38,37 @@ Trang hội viên
         </div>
 
         <div class="col-md-4">
-            <div class="card shadow-sm">
+            <div class="card shadow-sm h-100">
                 <div class="card-body">
-                    <h5>Lịch tập</h5>
-                    <p>Xem lịch tập cá nhân.</p>
-                    <a href="/schedule" class="btn btn-success">
+                    <h5>
+                        Đăng ký gói tập
+                    </h5>
+
+                    <p>
+                        Chọn và đăng ký gói tập phù hợp.
+                    </p>
+
+                    <a href="/user/register_package"
+                       class="btn btn-warning">
+                        Đăng ký gói tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        Lịch tập
+                    </h5>
+
+                    <p>
+                        Xem lịch tập cá nhân.
+                    </p>
+
+                    <a href="/schedule"
+                       class="btn btn-success">
                         Xem lịch tập
                     </a>
                 </div>
@@ -41,9 +77,11 @@ Trang hội viên
 
     </div>
 
-    <a href="/logout" class="btn btn-danger mt-4">
+    <a href="/logout"
+       class="btn btn-danger mt-4">
         Đăng xuất
     </a>
+
 </div>
 
 {% endblock %}

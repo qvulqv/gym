@@ -9,7 +9,9 @@ from GymApp.dao.user_dao import (
 
 from GymApp.dao.member_dao import (
     get_member_by_id,
-    get_members
+    get_members,
+    register_package,
+    confirm_package_registration
 )
 
 from GymApp.dao.package_dao import (
@@ -40,5 +42,6 @@ from GymApp.dao.stats_dao import (
 from GymApp.dao.staff_dao import (
     register_offline_package,
     get_pending_package_requests,
-    confirm_package_request
+    confirm_package_request,
+    get_trainers
 )

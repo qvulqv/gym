@@ -1,7 +1,7 @@
 from GymApp import db, app
 from calendar import monthrange
 from datetime import date, datetime
-from GymApp.models import Member
+from GymApp.models import Member, Trainer
 
 
 def get_member_by_id(member_id):
@@ -37,7 +37,8 @@ def add_months(start_date, months):
 def register_package(
     member_id,
     package_id,
-    payment_method
+    payment_method,
+    trainer_id=None
 ):
     payment_method = payment_method.upper()
 
@@ -53,6 +54,17 @@ def register_package(
     if not package or not package.active:
         return None, "PACKAGE_NOT_FOUND"
 
+    trainer = None
+
+    if trainer_id:
+        trainer = Trainer.query.filter_by(
+            id=trainer_id,
+            active=True
+        ).first()
+
+        if not trainer:
+            return None, "TRAINER_NOT_FOUND"
+
     is_offline = payment_method == "OFFLINE"
 
     start_date = date.today() if is_offline else None
@@ -66,6 +78,7 @@ def register_package(
     member_package = MemberPackage(
         member_id=member.id,
         package_id=package.id,
+        trainer_id=trainer.id if trainer else None,
         start_date=start_date,
         end_date=end_date,
         status="ACTIVE" if is_offline else "PENDING",
@@ -93,15 +106,6 @@ def register_package(
 
     db.session.add(payment_detail)
     db.session.commit()
-
-    if is_offline:
-        send_package_confirmation_email(
-            email=member.email,
-            name=member.name,
-            package_name=package.name,
-            start_date=start_date,
-            end_date=end_date
-        )
 
     return member_package, None
 

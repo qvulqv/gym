@@ -15,6 +15,9 @@ app.config["MAIL_SERVER"] = "smtp.gmail.com"
 app.config["MAIL_PORT"] = 587
 app.config["MAIL_USERNAME"] = os.getenv("GYM_MAIL_USERNAME")
 app.config["MAIL_PASSWORD"] = os.getenv("GYM_MAIL_PASSWORD")
+app.config["QR_BANK_BIN"] = "970436"
+app.config["QR_ACCOUNT_NO"] = "0123456789"
+app.config["QR_ACCOUNT_NAME"] = "GYM SUPER STARS"
 db = SQLAlchemy(app)
 login = LoginManager(app)
 

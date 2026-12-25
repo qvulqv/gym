@@ -5,5 +5,5 @@ from GymApp import app, dao
 
 @app.route("/")
 def index():
-    package=dao.get_package()
-    return render_template("index.html", package=package)
+    packages=dao.get_package()
+    return render_template("index.html", packages=packages)

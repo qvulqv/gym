@@ -174,7 +174,16 @@ class MemberPackage(Base):
         "Package",
         backref="member_packages"
     )
+    trainer_id = Column(
+        Integer,
+        ForeignKey("trainers.id", ondelete="SET NULL"),
+        nullable=True
+    )
 
+    trainer = relationship(
+        "Trainer",
+        backref="member_packages"
+    )
 
 class WorkoutSchedule(Base):
     __tablename__ = "workout_schedules"
@@ -250,6 +259,11 @@ class Payment(Base):
     status = Column(
         Enum("PAID", "PENDING", "CANCELLED"),
         default="PAID",
+        nullable=False
+    )
+    payment_method = Column(
+        Enum("ONLINE", "OFFLINE"),
+        default="ONLINE",
         nullable=False
     )
 
