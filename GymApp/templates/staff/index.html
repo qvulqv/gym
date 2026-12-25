@@ -1,0 +1,101 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Trang nhân viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold">
+        Trang nhân viên
+    </h2>
+
+    <p class="text-muted">
+        Xin chào {{ current_user.name }}
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Quản lý hội viên
+                    </h5>
+
+                    <p class="card-text">
+                        Thêm và xem thông tin hội viên.
+                    </p>
+
+                    <a href="/members"
+                       class="btn btn-primary">
+                        Xem hội viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Đăng ký gói tập
+                    </h5>
+
+                    <p class="card-text">
+                        Đăng ký gói tập offline cho hội viên.
+                    </p>
+
+                    <a href="/staff/register_package"
+                       class="btn btn-warning">
+                        Đăng ký gói tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Yêu cầu đăng ký online
+                    </h5>
+
+                    <p class="card-text">
+                        Kiểm tra và xác nhận yêu cầu đăng ký online.
+                    </p>
+
+                    <a href="/staff/package_requests"
+                       class="btn btn-info">
+                        Xem yêu cầu
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        Thanh toán
+                    </h5>
+
+                    <p class="card-text">
+                        Quản lý thanh toán gói tập.
+                    </p>
+
+                    <a href="/payment"
+                       class="btn btn-success">
+                        Thanh toán
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

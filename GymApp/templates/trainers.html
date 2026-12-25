@@ -1,0 +1,60 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Huấn luyện viên{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <div>
+        <h3 class="text-info mb-1">DANH SÁCH HUẤN LUYỆN VIÊN</h3>
+        <p class="text-muted mb-0">Thông tin huấn luyện viên trong phòng tập</p>
+    </div>
+
+    <button type="button" class="btn btn-primary">
+        Thêm huấn luyện viên
+    </button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-info">
+            <tr>
+                <th>ID</th>
+                <th>Họ và tên</th>
+                <th>Số điện thoại</th>
+                <th>Email</th>
+                <th>Chuyên môn</th>
+                <th>Số hội viên tối đa/ngày</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for trainer in trainers | default([], true) %}
+            <tr>
+                <td>{{ trainer.id }}</td>
+                <td>{{ trainer.name }}</td>
+                <td>{{ trainer.phone or "-" }}</td>
+                <td>{{ trainer.email or "-" }}</td>
+                <td>{{ trainer.specialization or "-" }}</td>
+                <td>{{ trainer.max_members_per_day }}</td>
+                <td>
+                    {% if trainer.active %}
+                        <span class="badge bg-success">Hoạt động</span>
+                    {% else %}
+                        <span class="badge bg-danger">Ngừng hoạt động</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">
+                    Chưa có dữ liệu huấn luyện viên.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

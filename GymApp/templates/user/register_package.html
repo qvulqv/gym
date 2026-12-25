@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>{% extends 'layout/base.html' %}
+
+{% block title %}Chọn gói tập{% endblock %}
+
+{% block content %}
+
+<h3 class="text-success text-center mt-3">
+    CHỌN GÓI TẬP
+</h3>
+
+<div class="alert alert-info mt-3">
+    Xin chào
+    <strong>{{ registration_data.name }}</strong>.
+    Vui lòng chọn gói tập trước khi hoàn tất đăng ký.
+</div>
+
+<form
+    method="post"
+    action="/register_package"
+>
+
+    <div class="mt-3">
+        <label for="package_id" class="form-label">
+            Gói tập
+        </label>
+
+        <select
+            class="form-select"
+            id="package_id"
+            name="package_id"
+            required
+        >
+            <option value="">
+                -- Chọn gói tập --
+            </option>
+
+            {% for p in packages %}
+                {% if p.active %}
+                    <option
+                        value="{{ p.id }}"
+                    >
+                        {{ p.name }}
+                        -
+                        {{ "{:,.0f}".format(p.price|float) }}
+                        VNĐ
+                        -
+                        {{ p.duration_months }} tháng
+                    </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mt-3">
+        <label for="trainer_id" class="form-label">
+            Huấn luyện viên
+            <span class="text-muted">
+                (không bắt buộc)
+            </span>
+        </label>
+
+        <select
+            class="form-select"
+            id="trainer_id"
+            name="trainer_id"
+        >
+            <option value="">
+                -- Không chọn huấn luyện viên --
+            </option>
+
+            {% for trainer in trainers %}
+                <option value="{{ trainer.id }}">
+                    {{ trainer.name }}
+                    {% if trainer.specialization %}
+                        - {{ trainer.specialization }}
+                    {% endif %}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="alert alert-warning mt-3">
+        Sau khi đăng ký, hóa đơn sẽ ở trạng thái
+        <strong>Chờ thanh toán</strong>.
+    </div>
+
+    <div class="mt-3 mb-3">
+        <button
+            type="submit"
+            class="btn btn-success"
+        >
+            Xác nhận đăng ký
+        </button>
+
+        <a
+            href="/register"
+            class="btn btn-secondary ms-2"
+        >
+            Quay lại
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

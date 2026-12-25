@@ -1,0 +1,39 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h3 class="text-info text-center mt-3 mb-4">
+    QUY ĐỊNH PHÒNG TẬP
+</h3>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">
+            Số ngày tập tối đa mỗi tuần
+        </h5>
+
+        <form
+            method="post"
+            action="{{ url_for('change_max_days') }}"
+        >
+            <div class="input-group mb-3" style="max-width: 360px;">
+                <input
+                    type="number"
+                    name="max_days"
+                    value="{{ max_days }}"
+                    min="1"
+                    max="7"
+                    class="form-control"
+                    required
+                >
+                <span class="input-group-text">ngày/tuần</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Lưu quy định
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

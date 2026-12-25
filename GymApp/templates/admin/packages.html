@@ -1,0 +1,111 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<h3 class="text-info text-center mt-3">
+    DANH SÁCH GÓI DỊCH VỤ
+</h3>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-info">
+        <tr>
+            <th>ID</th>
+            <th>Tên gói</th>
+            <th>Thời hạn</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for p in packages %}
+        <tr>
+            <td>{{ p.id }}</td>
+
+            <td>{{ p.name }}</td>
+
+            <td>
+                {{ p.duration_months }} tháng
+            </td>
+
+            <td>
+                <form
+                    id="price-form-{{ p.id }}"
+                    method="post"
+                    action="{{ url_for(
+                        'change_package_price',
+                        package_id=p.id
+                    ) }}"
+                >
+                    <input
+                        id="price-{{ p.id }}"
+                        type="number"
+                        name="price"
+                        value="{{ p.price }}"
+                        min="0"
+                        required
+                        readonly
+                        class="form-control"
+                    >
+                </form>
+            </td>
+
+            <td>
+                {% if p.active %}
+                    <span class="badge bg-success">
+                        Đang hoạt động
+                    </span>
+                {% else %}
+                    <span class="badge bg-danger">
+                        Ngừng hoạt động
+                    </span>
+                {% endif %}
+            </td>
+
+            <td>{{ p.created_at }}</td>
+
+            <td>
+                <button
+                    type="button"
+                    id="edit-button-{{ p.id }}"
+                    class="btn btn-success"
+                    onclick="editPrice({{ p.id }})"
+                >
+                    Sửa giá
+                </button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+function editPrice(packageId) {
+    const input = document.getElementById(
+        "price-" + packageId
+    );
+
+    const button = document.getElementById(
+        "edit-button-" + packageId
+    );
+
+    const form = document.getElementById(
+        "price-form-" + packageId
+    );
+
+    if (input.readOnly) {
+        input.readOnly = false;
+        input.focus();
+
+        button.textContent = "OK";
+        button.classList.remove("btn-success");
+        button.classList.add("btn-primary");
+    } else {
+        form.submit();
+    }
+}
+</script>
+
+{% endblock %}

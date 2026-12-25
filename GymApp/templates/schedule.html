@@ -1,0 +1,60 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Lịch tập{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <div>
+        <h3 class="text-info mb-1">LỊCH TẬP</h3>
+        <p class="text-muted mb-0">Theo dõi bài tập, huấn luyện viên và thời gian tập</p>
+    </div>
+
+    <button type="button" class="btn btn-primary">
+        Thêm lịch tập
+    </button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-info">
+            <tr>
+                <th>ID</th>
+                <th>Hội viên</th>
+                <th>Huấn luyện viên</th>
+                <th>Bài tập</th>
+                <th>Ngày tập</th>
+                <th>Thời gian</th>
+                <th>Số hiệp</th>
+                <th>Số lần/hiệp</th>
+                <th>Trạng thái</th>
+                <th>Ghi chú</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for schedule in schedules | default([], true) %}
+            <tr>
+                <td>{{ schedule.id }}</td>
+                <td>{{ schedule.member.name }}</td>
+                <td>{{ schedule.trainer.name }}</td>
+                <td>{{ schedule.exercise.name }}</td>
+                <td>{{ schedule.workout_date }}</td>
+                <td>{{ schedule.start_time }} - {{ schedule.end_time }}</td>
+                <td>{{ schedule.sets_count }}</td>
+                <td>{{ schedule.reps_count }}</td>
+                <td>{{ schedule.status }}</td>
+                <td>{{ schedule.note or "-" }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="10" class="text-center text-muted py-4">
+                    Chưa có lịch tập nào.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

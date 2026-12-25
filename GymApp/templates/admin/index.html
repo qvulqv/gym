@@ -1,0 +1,162 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Trang quản trị
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Trang quản trị</h2>
+            <p class="text-muted mb-0">
+                Chào mừng quản trị viên đến hệ thống Gym Management
+            </p>
+        </div>
+
+        <a href="/logout" class="btn btn-danger">
+            Đăng xuất
+        </a>
+    </div>
+
+    <div class="alert alert-primary">
+        Xin chào,
+        <strong>{{ current_user.name }}</strong>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Quản lý hội viên</h5>
+                    <p class="card-text">
+                        Xem danh sách và thông tin hội viên.
+                    </p>
+                    <a href="/members" class="btn btn-primary">
+                        Xem hội viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Danh mục bài tập</h5>
+                    <p class="card-text">
+                        Thêm, sửa và xóa các bài tập.
+                    </p>
+                    <a href="{{ url_for('load_exercises') }}" class="btn btn-info">
+                        Quản lý bài tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Quy định phòng tập</h5>
+                    <p class="card-text">
+                        Thay đổi số ngày tập tối đa mỗi tuần.
+                    </p>
+                    <a href="{{ url_for('load_settings') }}" class="btn btn-secondary">
+                        Cài đặt quy định
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Quản lý gói tập</h5>
+                    <p class="card-text">
+                        Thêm và thay đổi giá các gói tập.
+                    </p>
+                    <a href="admin/packages" class="btn btn-success">
+                        Xem gói tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Báo cáo thống kê</h5>
+                    <p class="card-text">
+                        Theo dõi doanh thu và hoạt động phòng Gym.
+                    </p>
+                    <a href="/reports" class="btn btn-warning">
+                        Xem báo cáo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Huấn luyện viên</h5>
+                    <p class="card-text">
+                        Quản lý danh sách huấn luyện viên.
+                    </p>
+                    <a href="/trainers" class="btn btn-info">
+                        Xem huấn luyện viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Lịch tập</h5>
+                    <p class="card-text">
+                        Theo dõi lịch tập của hội viên.
+                    </p>
+                    <a href="/schedule" class="btn btn-secondary">
+                        Xem lịch tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Thanh toán</h5>
+                    <p class="card-text">
+                        Quản lý các khoản thanh toán.
+                    </p>
+                    <a href="/payment" class="btn btn-dark">
+                        Xem thanh toán
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Quản lý nhân sự</h5>
+
+            <p class="card-text">
+                Thêm tài khoản nhân viên và huấn luyện viên.
+            </p>
+
+            <a href="/admin/staff_management"
+               class="btn btn-primary">
+                Quản lý nhân sự
+            </a>
+        </div>
+    </div>
+</div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-sm navbar-dark"
+     style="background-color: #0da8e8;">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold" href="/">
+            GYM SUPER STARS
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mynavbar">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mynavbar">
+
+            {% if current_user.is_authenticated %}
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    {% if current_user.role.name == "ADMIN" %}
+                        <a class="nav-link" href="/admin">
+                            Chào {{ current_user.name }}
+                        </a>
+
+                    {% elif current_user.role.name == "STAFF" %}
+                        <a class="nav-link" href="/staff">
+                            Chào {{ current_user.name }}
+                        </a>
+
+                    {% elif current_user.role.name == "TRAINER" %}
+                        <a class="nav-link" href="/trainer">
+                            Chào {{ current_user.name }}
+                        </a>
+
+                    {% elif current_user.role.name == "USER" %}
+                        <a class="nav-link" href="/user">
+                            Chào {{ current_user.name }}
+                        </a>
+                    {% endif %}
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/logout">
+                        Đăng xuất
+                    </a>
+                </li>
+
+            </ul>
+
+            <form class="d-flex" method="GET" action="/">
+                <input class="form-control me-2"
+                       type="text"
+                       placeholder="Nhập từ khóa..."
+                       name="q">
+
+                <button class="btn btn-primary" type="submit">
+                    Tìm
+                </button>
+            </form>
+
+            {% else %}
+
+            <div class="ms-auto d-flex gap-2">
+                <a href="/login"
+                    class="btn btn-outline-light fw-bold">
+                    Đăng nhập
+                </a>
+
+                <a href="/register"
+                    class="btn btn-light text-primary fw-bold">
+                    Đăng ký
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,49 @@
+v{% extends "layout/base.html" %}
+
+{% block title %}
+Trang huấn luyện viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="fw-bold">Trang huấn luyện viên</h2>
+
+    <p class="text-muted">
+        Xin chào {{ current_user.name }}
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Lịch tập</h5>
+                    <p>Xem lịch tập được phân công.</p>
+                    <a href="/schedule" class="btn btn-primary">
+                        Xem lịch tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Hội viên</h5>
+                    <p>Xem thông tin hội viên phụ trách.</p>
+                    <a href="/members" class="btn btn-success">
+                        Xem hội viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/logout" class="btn btn-danger mt-4">
+        Đăng xuất
+    </a>
+</div>
+
+{% endblock %}

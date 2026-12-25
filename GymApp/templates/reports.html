@@ -1,0 +1,142 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Báo cáo thống kê{% endblock %}
+
+{% block content %}
+
+{% set member_stats = stats.member_registrations if stats is defined else [] %}
+{% set revenue_stats = stats.revenue if stats is defined else [] %}
+{% set active_members = stats.active_members if stats is defined else 0 %}
+
+<div class="mt-4 mb-4">
+    <h3 class="text-info mb-1">BÁO CÁO THỐNG KÊ</h3>
+    <p class="text-muted mb-0">
+        Tổng quan hoạt động của phòng tập theo tháng
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-primary h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Hội viên đang hoạt động</p>
+                <h2 class="text-primary mb-0">{{ active_members }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Tổng doanh thu năm</p>
+                <h2 class="text-success mb-0" id="total-revenue">
+                    0 VNĐ
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-info h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Tổng hội viên đăng ký năm</p>
+                <h2 class="text-info mb-0" id="total-registrations">
+                    0
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Hội viên đăng ký theo tháng</h5>
+                <canvas id="memberChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Doanh thu theo tháng</h5>
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const memberStats = {{ member_stats | tojson }};
+    const revenueStats = {{ revenue_stats | tojson }};
+
+    const memberLabels = memberStats.map(item => item.label);
+    const memberValues = memberStats.map(item => item.total);
+
+    const revenueLabels = revenueStats.map(item => item.label);
+    const revenueValues = revenueStats.map(item => item.revenue);
+
+    document.getElementById("total-registrations").textContent =
+        memberValues.reduce((total, value) => total + value, 0);
+
+    const totalRevenue = revenueValues.reduce(
+        (total, value) => total + value,
+        0
+    );
+
+    document.getElementById("total-revenue").textContent =
+        totalRevenue.toLocaleString("vi-VN") + " VNĐ";
+
+    new Chart(document.getElementById("memberChart"), {
+        type: "bar",
+        data: {
+            labels: memberLabels,
+            datasets: [{
+                label: "Số hội viên",
+                data: memberValues,
+                backgroundColor: "#0dcaf0"
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("revenueChart"), {
+        type: "line",
+        data: {
+            labels: revenueLabels,
+            datasets: [{
+                label: "Doanh thu (VNĐ)",
+                data: revenueValues,
+                borderColor: "#198754",
+                backgroundColor: "rgba(25, 135, 84, 0.15)",
+                fill: true,
+                tension: 0.25
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: value =>
+                            value.toLocaleString("vi-VN") + " VNĐ"
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

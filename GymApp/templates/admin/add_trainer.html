@@ -1,0 +1,137 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Thêm huấn luyện viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">
+                        THÊM HUẤN LUYỆN VIÊN
+                    </h3>
+
+                    {% if err_msg %}
+                    <div class="alert alert-danger">
+                        {{ err_msg }}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="/add/trainer">
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">
+                                Họ và tên
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="name"
+                                   name="name"
+                                   placeholder="Nhập họ và tên"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                Tên tài khoản
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="username"
+                                   name="username"
+                                   placeholder="Nhập tên tài khoản"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                Mật khẩu
+                            </label>
+
+                            <input type="password"
+                                   class="form-control"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Nhập mật khẩu"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">
+                                Số điện thoại
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="Nhập số điện thoại">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Nhập email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="specialization" class="form-label">
+                                Chuyên môn
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="specialization"
+                                   name="specialization"
+                                   placeholder="Ví dụ: Thể hình, Yoga, Cardio">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="max_members_per_day"
+                                   class="form-label">
+                                Số hội viên tối đa mỗi ngày
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="max_members_per_day"
+                                   name="max_members_per_day"
+                                   value="10"
+                                   min="1"
+                                   required>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/admin/staff-management"
+                               class="btn btn-secondary">
+                                Quay lại
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Thêm huấn luyện viên
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

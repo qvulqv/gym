@@ -1,0 +1,61 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Quản lý nhân sự
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">
+        QUẢN LÝ NHÂN SỰ
+    </h2>
+
+    <div class="row justify-content-center g-4">
+
+        <div class="col-md-5">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="card-title">
+                        Thêm nhân viên
+                    </h4>
+
+                    <p class="card-text">
+                        Tạo tài khoản cho nhân viên phòng Gym.
+                    </p>
+
+                    <a href="/admin/add/staff" class="btn btn-primary">
+                        Thêm nhân viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="card-title">
+                        Thêm huấn luyện viên
+                    </h4>
+
+                    <p class="card-text">
+                        Tạo tài khoản và hồ sơ cho huấn luyện viên.
+                    </p>
+
+                    <a href="/admin/add/trainer" class="btn btn-success">
+                        Thêm huấn luyện viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/admin" class="btn btn-secondary">
+            Quay lại trang quản trị
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Thông tin hội viên{% endblock %}
+
+{% block content %}
+
+<div class="mt-4 mb-4">
+    <h3 class="text-info mb-1">THÔNG TIN HỘI VIÊN</h3>
+    <p class="text-muted mb-0">Thông tin cá nhân và trạng thái gói tập</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if member is defined and member %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label text-muted">Họ và tên</label>
+                <input class="form-control" value="{{ member.name }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Giới tính</label>
+                <input class="form-control" value="{{ member.gender or '-' }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Ngày sinh</label>
+                <input class="form-control" value="{{ member.birth_date or '-' }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Số điện thoại</label>
+                <input class="form-control" value="{{ member.phone }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Email</label>
+                <input class="form-control" value="{{ member.email or '-' }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Ngày đăng ký</label>
+                <input class="form-control" value="{{ member.register_date }}" readonly>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label text-muted">Trạng thái gói</label>
+                <input class="form-control" value="{{ member.membership_status }}" readonly>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-4">
+            Chưa có thông tin hội viên.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
